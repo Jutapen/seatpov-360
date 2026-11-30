@@ -1,0 +1,100 @@
+{
+  "id": "bbb",
+  "title": "Big Buck Bunny",
+  "source_file": "bbb_trailer_1080p.mov",
+  "source_sha256": "67a3abdfd142e6c32a1994960077a5669b59a5745adceac41de8de540736dc9f",
+  "source": {
+    "container": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration_s": 32.995,
+    "size_bytes": 30874052,
+    "bitrate_kbps": 7485.8,
+    "video": {
+      "codec": "h264",
+      "profile": "Main",
+      "width": 1920,
+      "height": 1080,
+      "fps": 25.0,
+      "pix_fmt": "yuv420p",
+      "bitrate_kbps": 7162.7
+    },
+    "audio": {
+      "codec": "aac",
+      "sample_rate": 48000,
+      "channels": 6,
+      "channel_layout": "5.1",
+      "bitrate_kbps": 428.6
+    }
+  },
+  "warnings": [],
+  "ffmpeg": "ffmpeg version 8.1.2-2+b3 Copyright (c) 2000-2026 the FFmpeg developers",
+  "ingested_at": "2026-11-20T21:59:29+0700",
+  "video_reencoded": false,
+  "loudness": {
+    "target": {
+      "I": -16.0,
+      "TP": -1.5,
+      "LRA": 11.0
+    },
+    "before": {
+      "integrated_lufs": -14.52,
+      "true_peak_dbtp": 3.07,
+      "lra_lu": 17.6
+    },
+    "after": {
+      "integrated_lufs": -16.91,
+      "true_peak_dbtp": -1.37,
+      "lra_lu": 15.5
+    },
+    "normalization_type": "dynamic"
+  },
+  "output": {
+    "container": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration_s": 33.1,
+    "size_bytes": 29908211,
+    "bitrate_kbps": 7228.6,
+    "video": {
+      "codec": "h264",
+      "profile": "Main",
+      "width": 1920,
+      "height": 1080,
+      "fps": 25.0,
+      "pix_fmt": "yuv420p",
+      "bitrate_kbps": 7162.7
+    },
+    "audio": {
+      "codec": "aac",
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_layout": "stereo",
+      "bitrate_kbps": 193.5
+    }
+  },
+  "output_file": "source_norm.mp4",
+  "poster": {
+    "time_s": 8.28,
+    "width": 640,
+    "files": {
+      "poster.png": {
+        "bytes": 288879,
+        "setting": "lossless",
+        "pct_of_png": 100.0
+      },
+      "poster.jpg": {
+        "bytes": 35730,
+        "setting": "q:v 4",
+        "pct_of_png": 12.4,
+        "psnr_db": 43.27,
+        "ssim": 0.9803
+      },
+      "poster.webp": {
+        "bytes": 23340,
+        "setting": "quality 80",
+        "pct_of_png": 8.1,
+        "psnr_db": 42.71,
+        "ssim": 0.9735
+      }
+    },
+    "published": "assets/posters/bbb.webp"
+  },
+  "processing_s": 9.1
+}

@@ -1,0 +1,64 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /home/Jack/.venvs/seatpov/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/d/Jutapen file/Tugas Besar MATKUL/seatpov
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 44 items
+
+tests/test_auth_promo.py::test_register_login_demo_and_ticket_history PASSED [  2%]
+tests/test_auth_promo.py::test_promo_rules_min_spend_dana_and_weekday PASSED [  4%]
+tests/test_booking.py::test_health_and_security_headers PASSED           [  6%]
+tests/test_booking.py::test_movies_and_showtime_seats PASSED             [  9%]
+tests/test_booking.py::test_full_booking_flow_hold_confirm_pay_ticket PASSED [ 11%]
+tests/test_booking.py::test_double_booking_sequential_rejected PASSED    [ 13%]
+tests/test_booking.py::test_concurrent_double_booking_race PASSED        [ 15%]
+tests/test_booking.py::test_hold_expiration_releases_seat PASSED         [ 18%]
+tests/test_booking.py::test_release_hold_and_wrong_token_rejected PASSED [ 20%]
+tests/test_media.py::test_parse_psnr PASSED                              [ 22%]
+tests/test_media.py::test_parse_psnr_identical_is_inf PASSED             [ 25%]
+tests/test_media.py::test_parse_ssim PASSED                              [ 27%]
+tests/test_media.py::test_parse_loudnorm PASSED                          [ 29%]
+tests/test_media.py::test_parsers_fail_loudly_on_missing_output[parse_psnr] PASSED [ 31%]
+tests/test_media.py::test_parsers_fail_loudly_on_missing_output[parse_ssim] PASSED [ 34%]
+tests/test_media.py::test_parsers_fail_loudly_on_missing_output[parse_loudnorm] PASSED [ 36%]
+tests/test_media.py::test_summarize_probe_skips_cover_art_and_reads_fps PASSED [ 38%]
+tests/test_media.py::test_validate_ok PASSED                             [ 40%]
+tests/test_media.py::test_validate_rejects_no_video_and_bad_duration PASSED [ 43%]
+tests/test_media.py::test_validate_warns_low_res_and_no_audio PASSED     [ 45%]
+tests/test_media.py::test_needs_reencode[change0-False] PASSED           [ 47%]
+tests/test_media.py::test_needs_reencode[change1-True] PASSED            [ 50%]
+tests/test_media.py::test_needs_reencode[change2-True] PASSED            [ 52%]
+tests/test_media.py::test_needs_reencode[change3-True] PASSED            [ 54%]
+tests/test_media.py::test_ingest_end_to_end PASSED                       [ 56%]
+tests/test_security.py::test_layout_seat_count PASSED                    [ 59%]
+tests/test_security.py::test_unknown_seat_404 PASSED                     [ 61%]
+tests/test_security.py::test_sold_seat_409 PASSED                        [ 63%]
+tests/test_security.py::test_master_playlist_has_three_qualities PASSED  [ 65%]
+tests/test_security.py::test_variant_playlist_points_to_key PASSED       [ 68%]
+tests/test_security.py::test_no_token_forbidden[master.m3u8] PASSED      [ 70%]
+tests/test_security.py::test_no_token_forbidden[480p/index.m3u8] PASSED  [ 72%]
+tests/test_security.py::test_no_token_forbidden[480p/seg_000.ts] PASSED  [ 75%]
+tests/test_security.py::test_no_token_forbidden[key] PASSED              [ 77%]
+tests/test_security.py::test_tampered_token_forbidden PASSED             [ 79%]
+tests/test_security.py::test_expired_token_forbidden PASSED              [ 81%]
+tests/test_security.py::test_token_signed_with_wrong_secret_forbidden PASSED [ 84%]
+tests/test_security.py::test_key_with_valid_token_is_16_bytes PASSED     [ 86%]
+tests/test_security.py::test_key_rate_limit PASSED                       [ 88%]
+tests/test_security.py::test_key_file_not_downloadable_as_static_file PASSED [ 90%]
+tests/test_security.py::test_path_traversal_blocked[../../backend/main.py] PASSED [ 93%]
+tests/test_security.py::test_path_traversal_blocked[..%2F..%2Fbackend%2Fmain.py] PASSED [ 95%]
+tests/test_security.py::test_path_traversal_blocked[%2e%2e/%2e%2e/backend/main.py] PASSED [ 97%]
+tests/test_security.py::test_session_rate_limit PASSED                   [100%]
+
+=============================== warnings summary ===============================
+../../../../../home/Jack/.venvs/seatpov/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/Jack/.venvs/seatpov/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_security.py::test_token_signed_with_wrong_secret_forbidden
+  /home/Jack/.venvs/seatpov/lib/python3.14/site-packages/jwt/api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 11 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 44 passed, 2 warnings in 19.30s ========================

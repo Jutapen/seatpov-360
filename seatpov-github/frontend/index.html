@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SeatPOV — Bioskop, dari sudut pandangmu</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0e17'/%3E%3Cpath d='M8 21h16M10 11h12v7H10z' stroke='%23d4fb38' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+
+<header id="topbar">
+  <!-- Mode 1: Navbar Browse (Beranda, Detail Film, Bioskop, Promo, Tiket saya) -->
+  <div id="nav-browse-mode" class="nav-inner">
+    <a class="brand" href="#/browse">SeatPOV</a>
+    <nav class="nav-links" aria-label="Menu utama">
+      <a id="lnk-film" class="nav-link active" href="#/browse">Film</a>
+      <a id="lnk-bioskop" class="nav-link" href="#/bioskop">Bioskop</a>
+      <a id="lnk-promo" class="nav-link" href="#/promo">Promo</a>
+      <a id="lnk-mytickets" class="nav-link" href="#/my-tickets">Tiket saya</a>
+    </nav>
+    <div class="nav-right" style="position:relative">
+      <button id="btn-nav-city" type="button" class="pill-btn">Surabaya ⌄</button>
+      <div id="city-popover" class="card" style="display:none;position:absolute;top:48px;right:120px;width:240px;padding:12px;z-index:50">
+        <div class="eyebrow" style="margin-bottom:8px">PILIH KOTA</div>
+        <div class="pill-btn" style="width:100%;justify-content:space-between;border-color:var(--lime);margin-bottom:6px"><span>Surabaya</span><span style="color:var(--lime)">Aktif ✓</span></div>
+        <div class="pill-btn muted" style="width:100%;justify-content:space-between;margin-bottom:6px;opacity:0.6;cursor:default"><span>Jakarta</span><span>Segera</span></div>
+        <div class="pill-btn muted" style="width:100%;justify-content:space-between;opacity:0.6;cursor:default"><span>Bandung</span><span>Segera</span></div>
+      </div>
+      <button id="btn-nav-user" type="button" class="pill-btn">Masuk / Hai, pecinta film</button>
+      <button id="btn-nav-back-browse" type="button" class="pill-btn" style="display:none" onclick="location.hash='#/browse'">← Kembali</button>
+    </div>
+  </div>
+
+  <!-- Mode 2: Navbar Booking Stepper (Kursi & POV, Bayar, Tiket) -->
+  <div id="nav-booking-mode" class="nav-inner" style="display:none">
+    <a class="brand" href="#/browse">SeatPOV</a>
+    <div class="stepper" aria-label="Tahap pemesanan">
+      <span id="step-1" class="st-item">01 Jadwal</span>
+      <span class="st-sep">/</span>
+      <span id="step-2" class="st-item">02 Kursi &amp; POV</span>
+      <span class="st-sep">/</span>
+      <span id="step-3" class="st-item">03 Bayar</span>
+      <span class="st-sep">/</span>
+      <span id="step-4" class="st-item">04 Tiket</span>
+    </div>
+    <button id="btn-booking-back" type="button" class="pill-btn">← Jadwal</button>
+  </div>
+
+  <!-- Sub-menu khusus HP (<= 768px) agar Bioskop, Promo, Tiket saya selalu mudah diakses -->
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Menu mobile">
+    <a id="mlnk-film" class="mnav-link active" href="#/browse">Film</a>
+    <a id="mlnk-bioskop" class="mnav-link" href="#/bioskop">Bioskop</a>
+    <a id="mlnk-promo" class="mnav-link" href="#/promo">Promo</a>
+    <a id="mlnk-mytickets" class="mnav-link" href="#/my-tickets">Tiket saya</a>
+  </nav>
+</header>
+
+<!-- LAYAR 1: BERANDA -->
+<main id="view-browse" class="view active">
+  <section class="hero-card">
+    <div class="hero-left">
+      <span class="eyebrow">BIOSKOP, DARI SUDUT PANDANGMU.</span>
+      <h1>Cerita besar.<br>Kursi yang tepat.</h1>
+      <p>Pesan film favoritmu. Intip view dari kursimu.<br>Nikmati setiap adegan tanpa tebak-tebakan.</p>
+      <button id="btn-hero-explore" type="button" class="btn-lime">Jelajahi film →</button>
+    </div>
+    <div class="hero-right">
+      <img id="hero-img" src="assets/posters/sintel.webp" alt="Film unggulan SeatPOV">
+      <div id="hero-caption" class="hero-caption"></div>
+    </div>
+  </section>
+
+  <section id="sedang-tayang">
+    <div class="row">
+      <div>
+        <h2 style="margin:0;font-size:26px;letter-spacing:-0.02em">Sedang tayang</h2>
+        <div class="muted" style="font-size:13.5px;margin-top:3px">Pilihan cerita untuk layar lebarmu (konten berlisensi terbuka CC BY 3.0).</div>
+      </div>
+      <div class="seg-tabs">
+        <button id="tab-now-showing" type="button" class="active">Sedang tayang</button>
+        <button id="tab-coming-soon" type="button">Segera hadir</button>
+      </div>
+    </div>
+    <div id="home-grid" class="home-grid"></div>
+  </section>
+
+  <footer class="site-footer">
+    <span class="brand" style="font-size:18px">SeatPOV</span>
+    <span>Nonton dari sudut pandang terbaikmu.</span>
+    <span><a href="#/promo" style="color:var(--text)">Promo</a> &nbsp;·&nbsp; <a href="#/my-tickets" style="color:var(--text)">Cek Tiket</a></span>
+  </footer>
+</main>
+
+<!-- LAYAR 2: DETAIL FILM & JADWAL -->
+<section id="view-movie" class="view">
+  <div class="muted" style="font-size:13px">
+    <a href="#/browse">Beranda</a> &nbsp;/&nbsp; <a href="#/browse">Film</a> &nbsp;/&nbsp; <span id="movie-breadcrumb" style="color:var(--text)">Detail</span>
+  </div>
+  <div id="movie-detail-wrap"></div>
+  <div class="bottom-bar">
+    <div class="bottom-bar-inner">
+      <div id="detail-bar-summary" class="muted" style="font-size:14px">Royal Plaza Surabaya</div>
+      <button id="btn-detail-choose-seat" type="button" class="btn-lime">Pilih kursi →</button>
+    </div>
+  </div>
+</section>
+
+<!-- LAYAR 3: PILIH KURSI & LIVE SEATPOV 3D -->
+<section id="view-seats" class="view">
+  <h1 style="margin:0 0 6px;font-size:clamp(26px,3.2vw,34px);letter-spacing:-0.02em">Pilih kursi. Kenali view-nya.</h1>
+  <div id="seats-sub-1" class="muted" style="font-size:14px">Memuat film...</div>
+  <div id="seats-sub-2" class="muted" style="font-size:13px;margin-bottom:20px">Memuat jadwal...</div>
+  <div id="seats-alert"></div>
+
+  <div class="seats-split">
+    <div>
+      <div class="screen-lime-arc"></div>
+      <div class="screen-label">LAYAR BIOSKOP</div>
+      <div id="seats2d-map"></div>
+      <div class="seat-legend">
+        <span><i class="lg-dot avail"></i>Tersedia</span>
+        <span><i class="lg-dot sold"></i>Terisi</span>
+        <span><i class="lg-dot held"></i>Ditahan</span>
+        <span><i class="lg-dot sel"></i>Pilihanmu</span>
+      </div>
+      <div style="color:var(--lime);font-size:13px;margin-top:8px">
+        Ketuk kursi mana saja (mis. C3 atau F8) untuk membandingkan POV 3D secara langsung.
+      </div>
+    </div>
+
+    <div class="pov-card">
+      <div class="pov-viewport-wrap">
+        <span id="pov-badge" class="pov-badge-top">POV · KURSI F8</span>
+        <div class="pov-actions-top">
+          <button id="btn-best-inline" type="button" class="pov-mini-btn">Kursi terbaik</button>
+          <button id="btn-film-mode" type="button" class="pov-mini-btn">Mode film</button>
+          <button id="btn-pov-fullscreen" type="button" class="pov-mini-btn">Layar penuh ↗</button>
+        </div>
+        <div id="pov-embed-host" style="width:100%;height:100%">
+          <div id="stage">
+            <canvas id="c" aria-label="Studio bioskop 3D"></canvas>
+            <div id="pov-fullscreen-hud">
+              <b id="seatName" style="font-size:17px">Pilih kursi</b>
+              <div id="metrics" class="muted" style="font-size:13px;margin-top:2px">Ketuk kursi di denah atau langsung di studio.</div>
+              <div id="verdict" style="font-size:13px;font-weight:600;margin-top:4px" aria-live="polite"></div>
+              <div id="warn" style="color:var(--warn);font-size:12px;margin-top:3px"></div>
+              <div id="meter"><i id="mfill"></i></div>
+              <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+                <button id="best" type="button" class="pov-mini-btn">Kursi terbaik</button>
+                <button id="film" type="button" class="pov-mini-btn">Mode film</button>
+                <button type="button" class="btn-lime" style="padding:6px 14px;font-size:12px" onclick="location.hash='#/seats'">Pilih &amp; Bayar →</button>
+              </div>
+            </div>
+            <div id="pov-fullscreen-panel">
+              <div class="row" style="margin-bottom:8px">
+                <b>Denah studio 3D</b>
+                <span>
+                  <button id="back" type="button" class="pov-mini-btn">Seluruh studio</button>
+                  <button id="toggle" type="button" class="pov-mini-btn">Sembunyikan</button>
+                </span>
+              </div>
+              <div id="fs-map-body">
+                <div id="map" style="display:grid;grid-template-columns:repeat(18,1fr);gap:3px"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pov-actions-mobile">
+        <button type="button" class="pill-btn" onclick="document.getElementById('btn-best-inline').click()">Kursi terbaik</button>
+        <button type="button" class="pill-btn" onclick="document.getElementById('btn-film-mode').click()">Mode film</button>
+        <button type="button" class="pill-btn" onclick="document.getElementById('btn-pov-fullscreen').click()">Layar penuh ↗</button>
+      </div>
+
+      <div>
+        <b id="pov-verdict-title" style="font-size:21px">F8 · Posisi tengah</b>
+        <div id="pov-verdict-desc" class="muted" style="font-size:14px;margin-top:4px">Sudut seimbang, nyaman untuk menikmati layar.</div>
+        <div class="muted" style="font-size:12px;margin-top:6px">Simulasi 3D interaktif · Geser untuk menoleh 360°, gulir untuk zoom.</div>
+      </div>
+
+      <div class="callout-box" style="margin-top:2px">
+        <b style="color:var(--lime);font-size:15px">Beda kursi, beda cerita.</b>
+        <p class="muted" style="margin:6px 0 10px;font-size:13px">
+          Bandingkan langsung sudut pandang kursi depan-samping (C3) dengan posisi tengah (F8):
+        </p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="btn-cmp-c3" type="button" class="pill-btn">Coba C3 (Depan-Kiri)</button>
+          <button id="btn-cmp-f8" type="button" class="pill-btn">Kembali ke F8 (Tengah)</button>
+        </div>
+      </div>
+
+      <details style="font-size:13px;color:var(--muted)">
+        <summary style="cursor:pointer">Demo multimedia: HLS AES-128, Kualitas &amp; Watermark</summary>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center">
+          <label>Layar
+            <select id="fmt" style="padding:5px 10px;font-size:12px">
+              <option value="scope">Scope 2,39:1</option>
+              <option value="flat">Flat 1,85:1</option>
+            </select>
+          </label>
+          <label>Kualitas HLS
+            <select id="qual" style="padding:5px 10px;font-size:12px">
+              <option value="auto">Otomatis (ABR)</option>
+              <option value="tinggi">Tinggi (720p)</option>
+              <option value="sedang">Sedang (480p)</option>
+              <option value="rendah">Rendah (240p)</option>
+            </select>
+          </label>
+          <label><input type="checkbox" id="wm" checked> Watermark ID</label>
+          <label class="pill-btn" style="padding:5px 10px;font-size:12px">Trailer lokal<input id="file" type="file" accept="video/*" hidden></label>
+          <button id="gyro" type="button" class="pill-btn" style="padding:5px 10px;font-size:12px">Giroskop</button>
+        </div>
+        <div id="qline" style="margin-top:8px;font-size:12px"></div>
+      </details>
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="bottom-bar-inner">
+      <div>
+        <div id="seats-bar-label" class="muted" style="font-size:13px">Kursi F8 · 1 tiket</div>
+        <b id="seats-bar-total" style="font-size:22px">Rp50.000</b>
+      </div>
+      <div class="muted hide-mobile" style="font-size:13px">Belum termasuk biaya layanan Rp4.000</div>
+      <button id="btn-seats-pay" type="button" class="btn-lime">Lanjut bayar →</button>
+    </div>
+  </div>
+</section>
+
+<!-- LAYAR 4: PEMBAYARAN -->
+<section id="view-payment" class="view">
+  <h1 style="margin:0 0 6px;font-size:clamp(26px,3.2vw,34px)">Satu langkah lagi.</h1>
+  <div class="muted" style="margin-bottom:22px">Pastikan pesananmu sudah sesuai.</div>
+  <div id="payment-alert"></div>
+  <div class="pay-grid">
+    <div id="pay-left"></div>
+    <div id="pay-right"></div>
+  </div>
+  <div class="bottom-bar">
+    <div class="bottom-bar-inner">
+      <b id="pay-bar-total" style="font-size:18px">Total pembayaran · Rp54.000</b>
+      <button id="btn-pay-submit" type="button" class="btn-lime">Bayar sekarang →</button>
+    </div>
+  </div>
+</section>
+
+<!-- LAYAR 5: E-TIKET -->
+<section id="view-ticket" class="view">
+  <div class="eticket-wrap">
+    <h1 style="margin:0 0 6px;font-size:clamp(28px,3.4vw,38px)">Tiketmu sudah siap!</h1>
+    <div class="muted">Simpan momen, nikmati filmnya.</div>
+    <div id="eticket-host"></div>
+  </div>
+  <div class="bottom-bar">
+    <div class="bottom-bar-inner">
+      <span class="muted" style="font-size:13.5px">Selamat menikmati film dari sudut pandangmu.</span>
+      <button type="button" class="btn-lime" onclick="location.hash='#/browse'">Pesan film lagi →</button>
+    </div>
+  </div>
+</section>
+
+<!-- LAYAR PENUH 3D (opsional dari kartu "Kenali SeatPOV") -->
+<section id="view-pov" class="view"></section>
+
+<!-- HALAMAN BIOSKOP -->
+<section id="view-bioskop" class="view">
+  <h1 style="margin:0 0 6px;font-size:clamp(26px,3.2vw,36px)">Layar favorit di dekatmu.</h1>
+  <div class="muted">Surabaya &nbsp;•&nbsp; Bioskop dengan pilihan Regular 2D</div>
+  <div id="bioskop-list" class="cinema-list"></div>
+  <div class="muted" style="margin-top:18px;font-size:13px">Untuk demo ini, pemesanan dan simulasi POV 3D tersedia di Royal Plaza Surabaya.</div>
+</section>
+
+<!-- HALAMAN PROMO -->
+<section id="view-promo" class="view">
+  <h1 style="margin:0 0 6px;font-size:clamp(26px,3.2vw,36px)">Lebih hemat, lebih seru.</h1>
+  <div class="muted">Penawaran pilihan untuk teman nontonmu.</div>
+  <div id="promo-status-note" style="margin-top:14px"></div>
+  <div id="promo-grid" class="promo-grid"></div>
+  <div class="muted" style="margin-top:20px;font-size:13px">
+    Klik <b>Pakai promo →</b> atau masukkan kodenya di halaman Pembayaran. Promo akan divalidasi otomatis sesuai syarat transaksi.
+  </div>
+</section>
+
+<!-- HALAMAN TIKET SAYA -->
+<section id="view-my-tickets" class="view">
+  <h1 style="margin:0 0 6px;font-size:clamp(26px,3.2vw,36px)">Cerita berikutnya menantimu.</h1>
+  <div class="muted" style="margin-bottom:14px">Tiket aktif dan riwayat nonton dalam satu tempat.</div>
+  <div id="mytickets-auth-banner" style="margin-bottom:14px"></div>
+  <div class="seg-tabs" style="margin-bottom:18px">
+    <button id="tab-tk-active" type="button" class="active">Tiket aktif (0)</button>
+    <button id="tab-tk-past" type="button">Riwayat (0)</button>
+  </div>
+  <div id="mytickets-list"></div>
+  <div class="card" style="margin-top:18px">
+    <b>Cari tiket dengan kode booking</b>
+    <form id="myticket-lookup-form" style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap">
+      <input id="myticket-lookup-code" placeholder="Masukkan kode (mis. SP...)" maxlength="14" style="min-width:220px;background:var(--surface-2)">
+      <button type="submit" class="btn-lime">Lihat E-Tiket →</button>
+    </form>
+  </div>
+</section>
+
+<!-- MODAL LOGIN / DAFTAR AKUN -->
+<div id="auth-modal" style="display:none;position:fixed;inset:0;z-index:60;background:rgba(7,9,14,0.78);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:16px">
+  <div class="card" style="width:min(430px,100%);position:relative">
+    <button id="auth-close" type="button" class="pill-btn" style="position:absolute;top:14px;right:14px;padding:5px 10px">✕</button>
+    <span class="eyebrow">AKUN SEATPOV</span>
+    <div id="auth-alert" style="margin-top:10px"></div>
+
+    <div id="auth-guest-panel">
+      <h2 style="margin:8px 0 14px;font-size:22px">Masuk atau Daftar</h2>
+      <div class="seg-tabs" style="margin-bottom:16px;width:100%;display:grid;grid-template-columns:1fr 1fr">
+        <button id="tab-auth-login" type="button" class="active">Masuk</button>
+        <button id="tab-auth-reg" type="button">Daftar baru</button>
+      </div>
+      <form id="auth-form">
+        <div id="auth-name-wrap" class="form-row" style="display:none">
+          <label class="muted" for="auth-name" style="font-size:12px">Nama lengkap</label>
+          <input id="auth-name" placeholder="Nama kamu" minlength="2">
+        </div>
+        <div class="form-row">
+          <label class="muted" for="auth-email" style="font-size:12px">Email</label>
+          <input id="auth-email" type="email" required placeholder="nama@email.com">
+        </div>
+        <div class="form-row">
+          <label class="muted" for="auth-pass" style="font-size:12px">Kata sandi</label>
+          <input id="auth-pass" type="password" required minlength="6" placeholder="Minimal 6 karakter">
+        </div>
+        <button id="btn-auth-submit" type="submit" class="btn-lime" style="width:100%;margin-top:4px">Masuk →</button>
+      </form>
+      <div style="text-align:center;margin:12px 0;font-size:12px" class="muted">atau coba cepat untuk demo</div>
+      <button id="btn-auth-demo" type="button" class="pill-btn" style="width:100%;justify-content:center">Masuk 1-Klik Akun Demo (demo@seatpov.id)</button>
+    </div>
+
+    <div id="auth-user-panel" style="display:none">
+      <h2 style="margin:8px 0 6px;font-size:22px" id="auth-user-name">-</h2>
+      <div class="muted" id="auth-user-email" style="margin-bottom:18px">-</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button type="button" class="btn-lime" style="flex:1" onclick="AppUI.closeAuthModal();location.hash='#/my-tickets'">Lihat Tiket Saya →</button>
+        <button id="btn-auth-logout" type="button" class="pill-btn">Keluar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/api.js?v=3"></script>
+<script src="js/browse.js?v=3"></script>
+<script src="js/movie.js?v=3"></script>
+<script src="js/seats.js?v=3"></script>
+<script src="js/ticket.js?v=3"></script>
+<script src="js/pages.js?v=3"></script>
+<script src="js/app.js?v=3"></script>
+</body>
+</html>

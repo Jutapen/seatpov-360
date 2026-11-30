@@ -1,0 +1,100 @@
+{
+  "id": "sintel",
+  "title": "Sintel",
+  "source_file": "sintel_trailer_720p.mp4",
+  "source_sha256": "cb0fe73fc0a7d543459996c0cdab730997e6eac1013d3ede18796f777cb7f273",
+  "source": {
+    "container": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration_s": 52.208,
+    "size_bytes": 7608204,
+    "bitrate_kbps": 1165.8,
+    "video": {
+      "codec": "h264",
+      "profile": "High",
+      "width": 1280,
+      "height": 720,
+      "fps": 24.0,
+      "pix_fmt": "yuv420p",
+      "bitrate_kbps": 1033.7
+    },
+    "audio": {
+      "codec": "aac",
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_layout": "stereo",
+      "bitrate_kbps": 126.7
+    }
+  },
+  "warnings": [],
+  "ffmpeg": "ffmpeg version 8.1.2-2+b3 Copyright (c) 2000-2026 the FFmpeg developers",
+  "ingested_at": "2026-11-30T17:33:53+0700",
+  "video_reencoded": false,
+  "loudness": {
+    "target": {
+      "I": -16.0,
+      "TP": -1.5,
+      "LRA": 11.0
+    },
+    "before": {
+      "integrated_lufs": -12.91,
+      "true_peak_dbtp": 1.16,
+      "lra_lu": 19.9
+    },
+    "after": {
+      "integrated_lufs": -16.23,
+      "true_peak_dbtp": -0.81,
+      "lra_lu": 19.4
+    },
+    "normalization_type": "dynamic"
+  },
+  "output": {
+    "container": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration_s": 52.208,
+    "size_bytes": 8035323,
+    "bitrate_kbps": 1231.3,
+    "video": {
+      "codec": "h264",
+      "profile": "High",
+      "width": 1280,
+      "height": 720,
+      "fps": 24.0,
+      "pix_fmt": "yuv420p",
+      "bitrate_kbps": 1033.7
+    },
+    "audio": {
+      "codec": "aac",
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_layout": "stereo",
+      "bitrate_kbps": 192.7
+    }
+  },
+  "output_file": "source_norm.mp4",
+  "poster": {
+    "time_s": 30.0,
+    "width": 640,
+    "files": {
+      "poster.png": {
+        "bytes": 219862,
+        "setting": "lossless",
+        "pct_of_png": 100.0
+      },
+      "poster.jpg": {
+        "bytes": 27943,
+        "setting": "q:v 4",
+        "pct_of_png": 12.7,
+        "psnr_db": 46.08,
+        "ssim": 0.9884
+      },
+      "poster.webp": {
+        "bytes": 14262,
+        "setting": "quality 80",
+        "pct_of_png": 6.5,
+        "psnr_db": 44.62,
+        "ssim": 0.9835
+      }
+    },
+    "published": "assets/posters/sintel.webp"
+  },
+  "processing_s": 10.2
+}

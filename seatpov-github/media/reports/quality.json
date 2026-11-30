@@ -1,0 +1,150 @@
+{
+  "generated_at": "2026-11-20 21:59:52+0700",
+  "reference_file": "ingest/bbb/source_norm.mp4",
+  "reference": {
+    "container": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration_s": 33.1,
+    "size_bytes": 29908211,
+    "bitrate_kbps": 7228.6,
+    "video": {
+      "codec": "h264",
+      "profile": "Main",
+      "width": 1920,
+      "height": 1080,
+      "fps": 25.0,
+      "pix_fmt": "yuv420p",
+      "bitrate_kbps": 7162.7
+    },
+    "audio": {
+      "codec": "aac",
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_layout": "stereo",
+      "bitrate_kbps": 193.5
+    }
+  },
+  "seconds": null,
+  "ffmpeg": "ffmpeg version 8.1.2-2+b3 Copyright (c) 2000-2026 the FFmpeg developers",
+  "cpus": 12,
+  "renditions": [
+    {
+      "name": "240p",
+      "resolution": "426x240",
+      "segments": 14,
+      "duration_s": 32.48,
+      "bytes": 1603792,
+      "kbps_total": 395.0,
+      "psnr_y": 34.3295,
+      "psnr_avg": 35.3986,
+      "psnr_min": 29.0022,
+      "psnr_max": 98.0075,
+      "ssim_y": 0.9315,
+      "ssim_all": 0.9429,
+      "ssim_db": 12.4307
+    },
+    {
+      "name": "480p",
+      "resolution": "854x480",
+      "segments": 14,
+      "duration_s": 32.48,
+      "bytes": 3140112,
+      "kbps_total": 773.4,
+      "psnr_y": 37.4062,
+      "psnr_avg": 38.4611,
+      "psnr_min": 30.7426,
+      "psnr_max": 102.2672,
+      "ssim_y": 0.9603,
+      "ssim_all": 0.966,
+      "ssim_db": 14.6909
+    },
+    {
+      "name": "720p",
+      "resolution": "1280x720",
+      "segments": 14,
+      "duration_s": 32.48,
+      "bytes": 5989456,
+      "kbps_total": 1475.2,
+      "psnr_y": 39.9651,
+      "psnr_avg": 40.9885,
+      "psnr_min": 31.5543,
+      "psnr_max": Infinity,
+      "ssim_y": 0.9752,
+      "ssim_all": 0.9783,
+      "ssim_db": 16.6285
+    }
+  ],
+  "codecs": [
+    {
+      "codec": "H.264/AVC",
+      "encoder": "libx264",
+      "options": "-preset medium",
+      "target": "900k",
+      "bytes": 3785243,
+      "kbps_actual": 932.3,
+      "encode_s": 4.78,
+      "speed_x_realtime": 6.8,
+      "psnr_y": 38.4669,
+      "psnr_avg": 39.5068,
+      "psnr_min": 31.7647,
+      "psnr_max": Infinity,
+      "ssim_y": 0.9709,
+      "ssim_all": 0.975,
+      "ssim_db": 16.0208
+    },
+    {
+      "codec": "H.265/HEVC",
+      "encoder": "libx265",
+      "options": "-preset medium -x265-params log-level=error",
+      "target": "900k",
+      "bytes": 3823649,
+      "kbps_actual": 941.8,
+      "encode_s": 14.95,
+      "speed_x_realtime": 2.17,
+      "psnr_y": 38.9374,
+      "psnr_avg": 40.0185,
+      "psnr_min": 32.1347,
+      "psnr_max": Infinity,
+      "ssim_y": 0.9745,
+      "ssim_all": 0.9783,
+      "ssim_db": 16.626
+    },
+    {
+      "codec": "VP9",
+      "encoder": "libvpx-vp9",
+      "options": "-deadline good -cpu-used 4 -row-mt 1",
+      "target": "900k",
+      "bytes": 4408970,
+      "kbps_actual": 1086.0,
+      "encode_s": 14.47,
+      "speed_x_realtime": 2.24,
+      "psnr_y": 38.292,
+      "psnr_avg": 39.3994,
+      "psnr_min": 31.0587,
+      "psnr_max": 101.0178,
+      "ssim_y": 0.969,
+      "ssim_all": 0.974,
+      "ssim_db": 15.8558
+    },
+    {
+      "codec": "AV1 (SVT)",
+      "encoder": "libsvtav1",
+      "options": "-preset 8",
+      "target": "900k",
+      "bytes": 2547265,
+      "kbps_actual": 627.4,
+      "encode_s": 8.68,
+      "speed_x_realtime": 3.74,
+      "psnr_y": 38.5029,
+      "psnr_avg": 39.5842,
+      "psnr_min": 32.2615,
+      "psnr_max": 98.0075,
+      "ssim_y": 0.9704,
+      "ssim_all": 0.9751,
+      "ssim_db": 16.0309
+    }
+  ],
+  "codec_setup": {
+    "height": 480,
+    "bitrate": "900k"
+  }
+}
