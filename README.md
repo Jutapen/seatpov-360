@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36327129/README.md)
 # SeatPOV 360 — Sistem Multimedia (CBK2CAB3)
 
 Website pratinjau pandangan 3D dari kursi bioskop (POV) sebelum membeli tiket, dilengkapi **pipeline ingest media**, **kompresi multi-rendisi H.264 + poster WebP**, **streaming adaptif HLS terenkripsi AES-128**, **token JWT berumur pendek + watermark ID penonton**, serta **alur pemesanan kursi anti double-booking**.
